@@ -4,7 +4,6 @@ const App = () => {
   return (
     <div>
       <Router />
-      <h1>Welcome to Orbitery</h1>
     </div>
   );
 };
