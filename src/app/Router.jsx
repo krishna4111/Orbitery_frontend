@@ -10,7 +10,10 @@ const Router = () => {
       <BrowserRouter>
         <Routes>
           {/* Public routes */}
-          <Route path="/auth" element={<AuthPage />}></Route>
+          <Route path="auth">
+            <Route path="signup" element={<AuthPage mode={"signup"} />}></Route>
+            <Route path="login" element={<AuthPage mode={"login"} />}></Route>
+          </Route>
 
           {/* Protected routes */}
           <Route element={<ProtectedRoute />}>

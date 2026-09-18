@@ -1,14 +1,11 @@
-import { useState } from "react";
 import LoginForm from "./LoginForm";
 import SignUpForm from "./SignUpForm";
+import { useNavigate } from "react-router-dom";
 
-const AuthForm = () => {
-  const [isSignUp, setIsSignUp] = useState(false);
+const AuthForm = ({ mode }) => {
+  const isSignUp = mode === "signup";
 
-  const changeFormStatus = ({ status }) => {
-    const change = status === "signup" ? true : false;
-    setIsSignUp(change);
-  };
+  const navigate = useNavigate();
 
   return (
     <div className="p-6 mt-36 border-2 m-4 rounded-2xl">
@@ -19,7 +16,7 @@ const AuthForm = () => {
             isSignUp ? "bg-gray-200 rounded-md " : ""
           }`}
           onClick={() => {
-            setIsSignUp(true);
+            navigate("/auth/signup");
           }}
         >
           Sign Up
@@ -30,16 +27,24 @@ const AuthForm = () => {
             !isSignUp ? "bg-gray-200 rounded-md " : ""
           }`}
           onClick={() => {
-            setIsSignUp(false);
+            navigate("/auth/login");
           }}
         >
           Login
         </button>
       </div>
       {isSignUp ? (
-        <SignUpForm changeFormState={changeFormStatus} />
+        <SignUpForm
+          onSwitchToLogin={() => {
+            navigate("/auth/login");
+          }}
+        />
       ) : (
-        <LoginForm changeFormState={changeFormStatus} />
+        <LoginForm
+          onSwitchToSignin={() => {
+            navigate("/auth/signup");
+          }}
+        />
       )}
     </div>
   );

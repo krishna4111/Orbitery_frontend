@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { FaGoogle } from "react-icons/fa";
 import { singUpSchema } from "../schemas/auth.schema";
 
-const SignUpForm = ({ changeFormState }) => {
+const SignUpForm = ({ onSwitchToLogin }) => {
   const {
     register,
     handleSubmit,
@@ -35,9 +35,8 @@ const SignUpForm = ({ changeFormState }) => {
           </div>
           <TextInput
             id="username"
-            type="username"
+            type="text"
             placeholder="john doe"
-            required
             {...register("username")}
           />
 
@@ -57,7 +56,6 @@ const SignUpForm = ({ changeFormState }) => {
             id="email1"
             type="email"
             placeholder="name@flowbite.com"
-            required
             {...register("email")}
           />
 
@@ -71,12 +69,7 @@ const SignUpForm = ({ changeFormState }) => {
               Your password
             </Label>
           </div>
-          <TextInput
-            id="password1"
-            type="password"
-            required
-            {...register("password")}
-          />
+          <TextInput id="password1" type="password" {...register("password")} />
           {errors.password && (
             <p className="mt-1 text-sm text-red-500">
               {errors.password.message}
@@ -108,7 +101,7 @@ const SignUpForm = ({ changeFormState }) => {
         <span
           className="text-blue-700 hover:cursor-pointer"
           onClick={() => {
-            changeFormState({ status: "login" });
+            onSwitchToLogin();
           }}
         >
           Login

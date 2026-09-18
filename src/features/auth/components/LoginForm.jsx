@@ -4,7 +4,7 @@ import { loginSchema } from "../schemas/auth.schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-const LoginForm = ({ changeFormState }) => {
+const LoginForm = ({ onSwitchToSignin }) => {
   const {
     register,
     handleSubmit,
@@ -38,7 +38,6 @@ const LoginForm = ({ changeFormState }) => {
             id="email1"
             type="email"
             placeholder="name@flowbite.com"
-            required
             {...register("email")}
           />
           {errors.email && (
@@ -51,12 +50,7 @@ const LoginForm = ({ changeFormState }) => {
               Your password
             </Label>
           </div>
-          <TextInput
-            id="password1"
-            type="password"
-            required
-            {...register("password")}
-          />
+          <TextInput id="password1" type="password" {...register("password")} />
           {errors.password && (
             <p className="mt-1 text-sm text-red-500">
               {errors.password.message}
@@ -88,7 +82,7 @@ const LoginForm = ({ changeFormState }) => {
         <span
           className="text-blue-700 hover:cursor-pointer"
           onClick={() => {
-            changeFormState({ status: "signup" });
+            onSwitchToSignin();
           }}
         >
           Signup
