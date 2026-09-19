@@ -3,8 +3,12 @@ import { FaGoogle } from "react-icons/fa";
 import { loginSchema } from "../schemas/auth.schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useLogin } from "../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 const LoginForm = ({ onSwitchToSignin }) => {
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -13,8 +17,16 @@ const LoginForm = ({ onSwitchToSignin }) => {
     resolver: zodResolver(loginSchema),
   });
 
+  const { mutate: loginMutate, isPending, error } = useLogin();
+
   const handleLogin = (data) => {
-    console.log("handling login", data);
+    loginMutate(data, {
+      onSuccess: (user) => {
+        //TODO: check does we needs to add the user data to the store?
+        console.log("user is ===> ", user);
+        navigate("/tickets");
+      },
+    });
   };
 
   const handleGoogleLogin = () => {
@@ -29,6 +41,13 @@ const LoginForm = ({ onSwitchToSignin }) => {
         onSubmit={handleSubmit(handleLogin)}
       >
         <div>
+          {error && (
+            <div className="bg-amber-200 border-amber-500 border-1 rounded-md">
+              <p className="p-2 text-sm font-semibold text-red-500 text-center">
+                {error.message}
+              </p>
+            </div>
+          )}
           <div className="mb-2 block">
             <Label htmlFor="email1" className="!text-black dark:!text-black">
               Your email

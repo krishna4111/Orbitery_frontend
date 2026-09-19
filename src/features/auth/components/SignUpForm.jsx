@@ -3,8 +3,12 @@ import { Button, Label, TextInput } from "flowbite-react";
 import { useForm } from "react-hook-form";
 import { FaGoogle } from "react-icons/fa";
 import { singUpSchema } from "../schemas/auth.schema";
+import { useSignUp } from "../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 const SignUpForm = ({ onSwitchToLogin }) => {
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -13,8 +17,15 @@ const SignUpForm = ({ onSwitchToLogin }) => {
     resolver: zodResolver(singUpSchema),
   });
 
-  const handleSignup = (e) => {
-    console.log("handling signup");
+  const { mutate: signUpMutate, error } = useSignUp();
+
+  const handleSignup = (data) => {
+    signUpMutate(data, {
+      onSuccess: (user) => {
+        console.log("user data is ===>", user);
+        navigate("/auth/login");
+      },
+    });
   };
 
   const handleGoogleSignup = () => {
@@ -28,6 +39,14 @@ const SignUpForm = ({ onSwitchToLogin }) => {
         onSubmit={handleSubmit(handleSignup)}
       >
         <div>
+          {error && (
+            <div className="bg-amber-200 border-amber-500 border-1 rounded-md">
+              <p className="p-2 text-sm font-semibold text-red-500 text-center">
+                {error.message}
+              </p>
+            </div>
+          )}
+
           <div className="mb-2 block">
             <Label htmlFor="username" className="!text-black dark:!text-black">
               User Name
