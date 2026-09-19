@@ -1,8 +1,11 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import TicketsPage from "../pages/TicketsPage";
 import AppLayout from "./AppLayout";
 import AuthPage from "../pages/AuthPage";
+import TeamPage from "../pages/TeamPage";
+import ClientPage from "../pages/ClientPage";
+import Dashboard from "../pages/Dashboard";
 
 const Router = () => {
   return (
@@ -18,9 +21,14 @@ const Router = () => {
           {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
-              <Route path="tickets" element={<TicketsPage />}></Route>
+              <Route index element={<Navigate to="/tickets" replace />} />
+              <Route path="tickets" element={<TicketsPage />} />
+              <Route path="teams" element={<TeamPage />} />
+              <Route path="clients" element={<ClientPage />} />
+              <Route path="dashboards" element={<Dashboard />} />
             </Route>
           </Route>
+          <Route path="*" element={<Navigate to="/tickets" replace />} />
         </Routes>
       </BrowserRouter>
     </>
