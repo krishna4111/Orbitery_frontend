@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { login, logout, signUp } from "../api/authApi";
+import { googleAuth, login, logout, signUp } from "../api/authApi";
 
 export const useSignUp = () => {
   return useMutation({
@@ -16,5 +16,11 @@ export const useLogin = () => {
 export const useSignOut = () => {
   return useMutation({
     mutationFn: logout,
+  });
+};
+
+export const useGoogleAuth = () => {
+  return useMutation({
+    mutationFn: googleAuth,
   });
 };

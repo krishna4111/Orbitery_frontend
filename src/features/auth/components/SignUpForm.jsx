@@ -1,10 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Label, TextInput } from "flowbite-react";
 import { useForm } from "react-hook-form";
-import { FaGoogle } from "react-icons/fa";
 import { singUpSchema } from "../schemas/auth.schema";
 import { useSignUp } from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
+import GoogleAuthButton from "./GoogleAuthButton";
 
 const SignUpForm = ({ onSwitchToLogin }) => {
   const navigate = useNavigate();
@@ -106,14 +106,7 @@ const SignUpForm = ({ onSwitchToLogin }) => {
 
         <hr></hr>
 
-        <Button
-          type="button"
-          className="flex items-center justify-center gap-2 hover:cursor-pointer"
-          onClick={handleGoogleSignup}
-        >
-          <FaGoogle />
-          <span>Continue with google</span>
-        </Button>
+        <GoogleAuthButton />
       </form>
       <div className="p-4 flex gap-2">
         <p>Already have an account? </p>
