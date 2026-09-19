@@ -5,9 +5,12 @@ import { singUpSchema } from "../schemas/auth.schema";
 import { useSignUp } from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import GoogleAuthButton from "./GoogleAuthButton";
+import { useDispatch } from "react-redux";
+import { authenticated } from "../authSlice";
 
 const SignUpForm = ({ onSwitchToLogin }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const {
     register,
@@ -22,7 +25,7 @@ const SignUpForm = ({ onSwitchToLogin }) => {
   const handleSignup = (data) => {
     signUpMutate(data, {
       onSuccess: (user) => {
-        console.log("user data is ===>", user);
+        dispatch(authenticated(user));
         navigate("/auth/login");
       },
     });

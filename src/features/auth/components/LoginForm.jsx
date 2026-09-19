@@ -5,9 +5,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useLogin } from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import GoogleAuthButton from "./GoogleAuthButton";
+import { useDispatch } from "react-redux";
+import { authenticated } from "../authSlice";
 
 const LoginForm = ({ onSwitchToSignin }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const {
     register,
@@ -17,13 +20,14 @@ const LoginForm = ({ onSwitchToSignin }) => {
     resolver: zodResolver(loginSchema),
   });
 
-  const { mutate: loginMutate, isPending, error } = useLogin();
+  const { mutate: loginMutate, error } = useLogin();
 
   const handleLogin = (data) => {
     loginMutate(data, {
       onSuccess: (user) => {
-        //TODO: check does we needs to add the user data to the store?
         console.log("user is ===> ", user);
+
+        dispatch(authenticated(user));
         navigate("/tickets");
       },
     });

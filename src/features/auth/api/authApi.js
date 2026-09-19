@@ -24,3 +24,7 @@ export const googleAuth = (idToken) => {
     body: JSON.stringify({ idToken }),
   });
 };
+
+export const getCurrentUser = () => {
+  return apiClient("/auth/me");
+};
