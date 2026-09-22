@@ -6,6 +6,7 @@ import AuthPage from "../pages/AuthPage";
 import TeamPage from "../pages/TeamPage";
 import ClientPage from "../pages/ClientPage";
 import Dashboard from "../pages/Dashboard";
+import TeamInviteAcceptPage from "../pages/TeamInviteAcceptPage";
 
 const Router = () => {
   return (
@@ -17,6 +18,8 @@ const Router = () => {
             <Route path="signup" element={<AuthPage mode={"signup"} />}></Route>
             <Route path="login" element={<AuthPage mode={"login"} />}></Route>
           </Route>
+
+          <Route path="invite/accept" element={<TeamInviteAcceptPage />} />
 
           {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
