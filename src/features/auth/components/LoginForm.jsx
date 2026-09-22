@@ -25,21 +25,14 @@ const LoginForm = ({ onSwitchToSignin }) => {
   const handleLogin = (data) => {
     loginMutate(data, {
       onSuccess: (user) => {
-        console.log("user is ===> ", user);
-
         dispatch(authenticated(user));
         navigate("/tickets");
       },
     });
   };
 
-  const handleGoogleLogin = () => {
-    console.log("handling google login");
-  };
-
   return (
     <div>
-      {" "}
       <form
         className="flex max-w-md flex-col gap-4"
         onSubmit={handleSubmit(handleLogin)}

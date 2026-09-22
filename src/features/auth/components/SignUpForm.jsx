@@ -31,10 +31,6 @@ const SignUpForm = ({ onSwitchToLogin }) => {
     });
   };
 
-  const handleGoogleSignup = () => {
-    console.log("handling google  signup");
-  };
-
   return (
     <div>
       <form

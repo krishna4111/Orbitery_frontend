@@ -30,7 +30,6 @@ const GoogleAuthButton = () => {
       )}
       <GoogleLogin
         onSuccess={(credentialResponse) => {
-          console.log("token id from google ===>", credentialResponse);
           handleGoogleAuth(credentialResponse);
         }}
         onError={() => {
