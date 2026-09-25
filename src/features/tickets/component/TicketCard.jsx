@@ -1,6 +1,8 @@
-const TicketCard = () => {
-  const priority = "high";
-  const status = "todo";
+import { formatDistanceToNow } from "date-fns";
+
+const TicketCard = ({ ticket }) => {
+  const { title, status, priority, clientId, createdAt } = ticket;
+  const username = clientId?.username;
 
   const statusLabel = {
     backlog: "Backlog",
@@ -25,12 +27,16 @@ const TicketCard = () => {
   };
 
   return (
-    <div className="p-4 m-4 grid grid-cols-6 items-center border-1 rounded-xl bg-transparent text-white">
+    <div className="p-4 m-2 grid grid-cols-6  items-center border-1 rounded-xl bg-transparent text-white hover:cursor-pointer">
       <div className="col-span-4">
-        <h1 className="text-2xl font-bold">title</h1>
+        <h1 className="text-2xl font-bold">{title}</h1>
         <div className="flex gap-2">
-          <p className="text-sm font-semibold">client</p>
-          <p className="text-sm font-semibold">time ago</p>
+          <p className="text-sm font-semibold">{username}</p>
+          <p className="text-sm font-semibold text-green-400">
+            {formatDistanceToNow(new Date(createdAt), {
+              addSuffix: true,
+            })}
+          </p>
         </div>
       </div>
       <div className="col-span-1">

@@ -6,6 +6,7 @@ import { useGetTickets } from "../features/tickets/hook/useGetTicket";
 import { useSelector } from "react-redux";
 import TicketCreationForm from "../features/tickets/component/TicketCreationModalForm";
 import { useCreateTicket } from "../features/tickets/hook/useTickets";
+import Pagination from "../components/Pagination";
 
 const TicketsPage = () => {
   const [filters, setFilters] = useState({
@@ -48,6 +49,13 @@ const TicketsPage = () => {
     });
   };
 
+  const onNextPageChange = () => {
+    setPage(page + 1);
+  };
+  const onPreviousPageChange = () => {
+    setPage(page - 1);
+  };
+
   return (
     <div>
       <TicketHeader onAddTicket={onAddTicket} />
@@ -61,6 +69,13 @@ const TicketsPage = () => {
         />
       )}
       <TicketList tickets={tickets} />
+      {pagination && (
+        <Pagination
+          pagination={pagination}
+          onNextPageChange={onNextPageChange}
+          onPrevPageChange={onPreviousPageChange}
+        />
+      )}
     </div>
   );
 };
