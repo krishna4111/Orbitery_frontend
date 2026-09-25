@@ -43,7 +43,7 @@ const TicketCard = ({ ticket }) => {
         <p
           className={`inline-flex px-4 py-2 rounded-full font-semibold text-md capitalize ${priorityBadgeColor[priority]}`}
         >
-          priority
+          {priority}
         </p>
       </div>
       <div className="col-span-1">

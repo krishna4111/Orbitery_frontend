@@ -1,7 +1,7 @@
 import TicketHeader from "../features/tickets/component/TicketHeader";
 import TicketFilter from "../features/tickets/component/TicketFilter";
 import TicketList from "../features/tickets/component/TicketList";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useGetTickets } from "../features/tickets/hook/useGetTicket";
 import { useSelector } from "react-redux";
 import TicketCreationForm from "../features/tickets/component/TicketCreationModalForm";
@@ -52,14 +52,26 @@ const TicketsPage = () => {
   const onNextPageChange = () => {
     setPage(page + 1);
   };
+
   const onPreviousPageChange = () => {
     setPage(page - 1);
   };
 
+  const handleFilterChange = useCallback((changeFilter) => {
+    setPage(1);
+
+    setFilters((prev) => {
+      return {
+        ...prev,
+        ...changeFilter,
+      };
+    });
+  }, []);
+
   return (
     <div>
       <TicketHeader onAddTicket={onAddTicket} />
-      <TicketFilter />
+      <TicketFilter onFilterChange={handleFilterChange} />
       {isOpenModal && (
         <TicketCreationForm
           user={user}

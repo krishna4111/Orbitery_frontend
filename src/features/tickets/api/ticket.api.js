@@ -1,5 +1,8 @@
 import apiClient from "../../../lib/apiClient.js";
-import { cleanParams } from "../../../utils/cleanParam.js";
+import {
+  cleanParams,
+  normalizeFilterParams,
+} from "../../../utils/cleanParam.js";
 
 //NOTE:  as of now we only have agents so get only agent to show in the dropdown.
 export const getAgents = () => {
@@ -15,7 +18,9 @@ export const getClients = () => {
 };
 
 export const getTickets = (params) => {
+  params = normalizeFilterParams(params);
   params = cleanParams(params);
+
   return apiClient(`/tickets/view-all?${new URLSearchParams(params)}`, {
     method: "GET",
     fullResponse: true,

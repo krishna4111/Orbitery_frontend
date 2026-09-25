@@ -4,12 +4,22 @@ export const priorityDropDown = [
   { label: "High", value: "high" },
 ];
 
+export const filterPriorityDropDown = [
+  { label: "All", value: "all" },
+  ...priorityDropDown,
+];
+
 export const statusDropDown = [
   { label: "Backlog", value: "backlog" },
   { label: "Todo", value: "todo" },
   { label: "Inprogress", value: "inprogress" },
   { label: "Review", value: "review" },
   { label: "Closed", value: "closed" },
+];
+
+export const filterStatusDropDown = [
+  { label: "All", value: "all" },
+  ...statusDropDown,
 ];
 
 export const usersDropDown = (users) => {
