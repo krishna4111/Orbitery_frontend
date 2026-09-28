@@ -1,5 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { getAgents, getClients, getTickets } from "../api/ticket.api";
+import {
+  getAgents,
+  getClients,
+  getMessagesByTicket,
+  getTicket,
+  getTickets,
+} from "../api/ticket.api";
 
 export const useGetAgents = () => {
   return useQuery({
@@ -19,5 +25,23 @@ export const useGetTickets = (filters) => {
   return useQuery({
     queryKey: ["tickets", filters],
     queryFn: () => getTickets(filters),
+  });
+};
+
+export const useGetTicketDetails = (ticketId) => {
+  return useQuery({
+    queryKey: ["ticket", ticketId],
+    queryFn: () => {
+      return getTicket(ticketId);
+    },
+    enabled: !!ticketId,
+  });
+};
+
+export const useGetTicketsMessages = (ticketId) => {
+  return useQuery({
+    queryKey: ["ticket_messages", ticketId],
+    queryFn: () => getMessagesByTicket(ticketId),
+    enabled: !!ticketId,
   });
 };

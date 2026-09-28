@@ -1,33 +1,20 @@
 import { formatDistanceToNow } from "date-fns";
+import { useNavigate } from "react-router-dom";
+import { statusLabel, priorityBadgeColor, statusBadgeColor } from "../service";
 
 const TicketCard = ({ ticket }) => {
+  const navigate = useNavigate();
+
   const { title, status, priority, clientId, createdAt } = ticket;
   const username = clientId?.username;
 
-  const statusLabel = {
-    backlog: "Backlog",
-    todo: "Todo",
-    inprogress: "In Progress",
-    review: "Review",
-    closed: "Closed",
-  };
-
-  const priorityBadgeColor = {
-    low: "bg-green-400/15 text-green-300",
-    medium: "bg-amber-400/15 text-amber-300",
-    high: "bg-red-400/15 text-red-300",
-  };
-
-  const statusBadgeColor = {
-    backlog: "bg-slate-400/15 text-slate-300",
-    todo: "bg-blue-400/15 text-blue-300",
-    inprogress: "bg-amber-400/15 text-amber-300",
-    review: "bg-purple-400/15 text-purple-300",
-    closed: "bg-green-400/15 text-green-300",
-  };
-
   return (
-    <div className="p-4 m-2 grid grid-cols-6  items-center border-1 rounded-xl bg-transparent text-white hover:cursor-pointer">
+    <div
+      className="p-4 m-2 grid grid-cols-6  items-center border-1 rounded-xl bg-transparent text-white hover:cursor-pointer"
+      onClick={() => {
+        navigate(`/tickets/${ticket._id}`);
+      }}
+    >
       <div className="col-span-4">
         <h1 className="text-2xl font-bold">{title}</h1>
         <div className="flex gap-2">
