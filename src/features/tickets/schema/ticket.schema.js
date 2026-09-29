@@ -19,3 +19,10 @@ export const createTicketSchema = z.object({
 
   priority: z.enum(["low", "medium", "high"]).optional(),
 });
+
+export const sendMessageSchema = z.object({
+  message: z
+    .string()
+    .min(1, "message is required to send")
+    .min(2, "message should at least 2 letters"),
+});

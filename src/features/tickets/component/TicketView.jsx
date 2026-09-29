@@ -11,10 +11,9 @@ import {
 } from "../service";
 import { formatDistanceToNow } from "date-fns";
 import { useTicketStatusAndPriorityUpdate } from "../hook/useTickets";
-import { useSelector } from "react-redux";
 import { useState } from "react";
 
-const TicketView = ({ ticket }) => {
+const TicketView = ({ ticket, user }) => {
   const {
     _id: ticketId,
     title,
@@ -29,8 +28,6 @@ const TicketView = ({ ticket }) => {
   const [isDescExpand, setIsDescExpand] = useState();
 
   const { mutate: onUpdate } = useTicketStatusAndPriorityUpdate();
-
-  const user = useSelector((state) => state.auth.user);
 
   return (
     <div className="text-white">
@@ -106,9 +103,6 @@ const TicketView = ({ ticket }) => {
               />
             </>
           )}
-
-          {/* <Button>Status</Button>
-          <Button>Priority</Button> */}
         </div>
       </div>
       <div className="flex gap-6">
