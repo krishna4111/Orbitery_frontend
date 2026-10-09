@@ -69,7 +69,7 @@ const TicketsPage = () => {
   }, []);
 
   return (
-    <div>
+    <div className="space-y-6">
       <TicketHeader onAddTicket={onAddTicket} />
       <TicketFilter onFilterChange={handleFilterChange} />
       {isOpenModal && (
