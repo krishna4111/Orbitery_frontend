@@ -3,6 +3,7 @@ import { useGoogleAuth } from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { authenticated } from "../authSlice";
+import { FiAlertCircle } from "react-icons/fi";
 
 const GoogleAuthButton = () => {
   const navigate = useNavigate();
@@ -20,23 +21,26 @@ const GoogleAuthButton = () => {
   };
 
   return (
-    <div>
+    <div className="w-full flex flex-col items-center">
       {error && (
-        <div className="border-1 bg-amber-200 border-amber-400 rounded-md">
-          <p className="p-2 font-semibold text-sm text-red-500">
-            {error.message}
-          </p>
+        <div className="mb-3 w-full p-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-300 text-xs flex items-center gap-2">
+          <FiAlertCircle className="w-4 h-4 shrink-0" />
+          <span>{error.message || "Google authentication failed."}</span>
         </div>
       )}
-      <GoogleLogin
-        onSuccess={(credentialResponse) => {
-          console.log("token id from google ===>", credentialResponse);
-          handleGoogleAuth(credentialResponse);
-        }}
-        onError={() => {
-          console.log("Google Login Failed");
-        }}
-      />
+      <div className="flex justify-center w-full overflow-hidden">
+        <GoogleLogin
+          onSuccess={(credentialResponse) => {
+            handleGoogleAuth(credentialResponse);
+          }}
+          onError={() => {
+            console.log("Google Login Failed");
+          }}
+          shape="circle"
+          size="large"
+          width="100%"
+        />
+      </div>
     </div>
   );
 };
