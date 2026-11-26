@@ -5,3 +5,12 @@ export const cleanParams = (params) => {
     ),
   );
 };
+
+export const normalizeFilterParams = (params) => {
+  return Object.fromEntries(
+    Object.entries(params).map(([key, value]) => [
+      key,
+      value === "all" ? "" : value,
+    ]),
+  );
+};

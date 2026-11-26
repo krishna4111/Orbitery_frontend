@@ -7,6 +7,7 @@ import TeamPage from "../pages/TeamPage";
 import ClientPage from "../pages/ClientPage";
 import Dashboard from "../pages/Dashboard";
 import TeamInviteAcceptPage from "../pages/TeamInviteAcceptPage";
+import TicketDetailPage from "../pages/TicketDetailPage";
 
 const Router = () => {
   return (
@@ -25,7 +26,10 @@ const Router = () => {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route index element={<Navigate to="/tickets" replace />} />
-              <Route path="tickets" element={<TicketsPage />} />
+              <Route path="tickets">
+                <Route index element={<TicketsPage />} />
+                <Route path=":ticketId" element={<TicketDetailPage />} />
+              </Route>
               <Route path="teams" element={<TeamPage />} />
               <Route path="clients" element={<ClientPage />} />
               <Route path="dashboards" element={<Dashboard />} />
