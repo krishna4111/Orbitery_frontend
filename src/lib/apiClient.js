@@ -15,7 +15,8 @@ const apiClient = async (endpoint, options = {}) => {
   if (!res.ok || !data.success) {
     throw new Error(data.message || "Request Failed");
   }
-  return data.data;
+
+  return options.fullResponse ? data : data.data;
 };
 
 export default apiClient;
