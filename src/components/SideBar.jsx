@@ -1,37 +1,132 @@
-import {
-  Sidebar,
-  SidebarItems,
-  SidebarItem,
-  SidebarItemGroup,
-  SidebarLogo,
-} from "flowbite-react";
+import { Link, useLocation } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { FiX } from "react-icons/fi";
 import orbitLogo from "../assets/logo_1.png";
 import { NAV_ITEMS } from "../confic/navigation";
-import { Link, useMatch } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
-const NavItem = ({ to, icon, label }) => {
-  const isActive = useMatch({ path: to, end: false }); // end: false => "/tickets" is also active on "/tickets/123"
-  return (
-    <SidebarItem as={Link} to={to} icon={icon} active={isActive}>
-      {label}
-    </SidebarItem>
-  );
-};
+const SideBar = ({ isOpen = false, onClose = () => {} }) => {
+  const location = useLocation();
+  const user = useSelector((state) => state.auth?.user);
 
-const SideBar = () => {
   return (
-    <Sidebar aria-label="Sidebar with multi-level dropdown example">
-      <SidebarLogo img={orbitLogo} imgAlt="Orbit Desk logo">
-        Orbit Desk
-      </SidebarLogo>
-      <SidebarItems>
-        <SidebarItemGroup>
-          {NAV_ITEMS.map((navItem) => {
-            return <NavItem key={navItem.to} {...navItem} />;
+    <>
+      {/* Mobile backdrop */}
+      {isOpen && (
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label="Close sidebar"
+          onClick={onClose}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") onClose();
+          }}
+          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs md:hidden transition-opacity"
+        />
+      )}
+
+      {/* Sidebar container */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-transform duration-200 ease-in-out md:static md:translate-x-0 ${
+          isOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:shadow-none"
+        }`}
+      >
+        {/* Header / Brand */}
+        <div className="flex items-center justify-between h-16 px-5 border-b border-slate-100 dark:border-slate-800/80">
+          <Link
+            to="/tickets"
+            onClick={onClose}
+            className="flex items-center gap-3 group"
+          >
+            <div className="w-9 h-9 rounded-xl bg-blue-500/10 dark:bg-blue-500/20 flex items-center justify-center p-1.5 ring-1 ring-blue-500/20 group-hover:ring-blue-500/40 transition">
+              <img
+                src={orbitLogo}
+                alt="Orbit Desk logo"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-bold text-base tracking-tight text-slate-900 dark:text-white leading-none">
+                OrbitDesk
+              </span>
+              <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500 tracking-wider uppercase mt-0.5">
+                Workspace
+              </span>
+            </div>
+          </Link>
+
+          {/* Close button for mobile */}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 md:hidden cursor-pointer"
+          >
+            <FiX className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Navigation list */}
+        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive =
+              location.pathname === item.to ||
+              (item.to !== "/" && location.pathname.startsWith(item.to));
+
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={onClose}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                  isActive
+                    ? "bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-semibold shadow-xs border border-blue-100 dark:border-blue-900/50"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100/70 dark:hover:bg-slate-800/60"
+                }`}
+              >
+                <Icon
+                  className={`w-5 h-5 transition-colors ${
+                    isActive
+                      ? "text-blue-600 dark:text-blue-400"
+                      : "text-slate-400 dark:text-slate-500 group-hover:text-slate-600"
+                  }`}
+                />
+                <span>{item.label}</span>
+              </Link>
+            );
           })}
-        </SidebarItemGroup>
-      </SidebarItems>
-    </Sidebar>
+        </nav>
+
+        {/* Footer with User info & Theme toggle */}
+        <div className="p-3 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/50 space-y-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
+              Theme
+            </span>
+            <ThemeToggle />
+          </div>
+
+          {user && (
+            <div className="flex items-center gap-3 p-2 rounded-xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                {user.username
+                  ? user.username.slice(0, 2).toUpperCase()
+                  : (user.email || "U").slice(0, 2).toUpperCase()}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
+                  {user.username || user.email}
+                </p>
+                <p className="text-[10px] text-slate-500 dark:text-slate-400 capitalize">
+                  {user.role || "Member"}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </aside>
+    </>
   );
 };
 

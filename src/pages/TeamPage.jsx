@@ -49,16 +49,24 @@ const TeamPage = () => {
   }
 
   return (
-    <div className="w-full">
+    <div className="space-y-6">
       <TeamHeader />
       <TeamInviteForm />
       <TeamFilter onFilterChange={handleFilterChange} />
 
-      {isLoading && <p>Loading...</p>}
-      {isError && <p>{error.message}</p>}
+      {isLoading && (
+        <div className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+          Loading team members...
+        </div>
+      )}
+      {isError && (
+        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 text-sm">
+          {error?.message || "Failed to load team members."}
+        </div>
+      )}
       {invitedUsers && <TeamList invitedUsers={invitedUsers.data} />}
-      {/* pagination lies here */}
-      {invitedUsers.pagination.totalPages > 1 && (
+
+      {invitedUsers.pagination?.totalPages > 1 && (
         <Pagination
           pagination={invitedUsers.pagination}
           onNextPageChange={nextPage}

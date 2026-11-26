@@ -16,3 +16,10 @@ export const sendInvite = (invitationBody) => {
     body: JSON.stringify(invitationBody),
   });
 };
+
+export const acceptInvite = ({ token, ...acceptInviteBody }) => {
+  return apiClient(`/users/accept-invite?token=${token}`, {
+    method: "POST",
+    body: JSON.stringify(acceptInviteBody),
+  });
+};
