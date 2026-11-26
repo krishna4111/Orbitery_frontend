@@ -17,3 +17,14 @@ export const signUp = (singUpData) => {
 export const logout = () => {
   return apiClient("/auth/logout", { method: "POST" });
 };
+
+export const googleAuth = (idToken) => {
+  return apiClient("/auth/google-auth", {
+    method: "POST",
+    body: JSON.stringify({ idToken }),
+  });
+};
+
+export const getCurrentUser = () => {
+  return apiClient("/auth/me");
+};
