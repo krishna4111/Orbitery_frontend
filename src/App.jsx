@@ -1,9 +1,12 @@
 import Router from "./app/Router";
+import AuthInitializer from "./app/AuthInitializer";
 
 const App = () => {
   return (
     <div>
-      <Router />
+      <AuthInitializer>
+        <Router />
+      </AuthInitializer>
     </div>
   );
 };
