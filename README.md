@@ -1,16 +1,53 @@
-# React + Vite
+# OrbitDesk — Frontend (`orbitary-client`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite frontend for **OrbitDesk**, a multi-tenant B2B support ticketing and client operations workspace.
 
-Currently, two official plugins are available:
+**Live App:** https://orbitery-frontend.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Demo Credentials (Recruiter Preview)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Visit `/auth/login` and use the **Instant Demo Access** buttons to sign in with one click, or enter any account manually:
 
-## Expanding the ESLint configuration
+| Role | Email | Password | Access Scope |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@orbitdesk.demo` | `Demo@1234` | Dashboard metrics, all workspace tickets, agent assignment, team invitations |
+| **Agent** | `agent@orbitdesk.demo` | `Demo@1234` | Assigned tickets, status updates, and client replies |
+| **Client** | `client@orbitdesk.demo` | `Demo@1234` | Customer portal for creating and tracking own tickets |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Tech Stack
+
+- **Framework:** React 19 + Vite
+- **Styling:** Tailwind CSS v4 + Flowbite React + React Icons (light & dark mode)
+- **Routing:** React Router v7 (configured with `vercel.json` SPA rewrites)
+- **State & Data Fetching:** Redux Toolkit + TanStack React Query
+- **Forms & Validation:** React Hook Form + Zod
+- **Auth:** Cookie-based JWT sessions + `@react-oauth/google`
+
+---
+
+## Environment Variables
+
+Create `orbitary-client/.env`:
+
+```env
+VITE_API_URL=http://localhost:3500/api
+VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
+```
+
+*(Optional)* Override the demo login button password in non-default environments with `VITE_DEMO_PASSWORD`.
+
+---
+
+## Scripts
+
+```bash
+npm install      # Install dependencies
+npm run dev      # Start Vite dev server
+npm run build    # Build production bundle
+npm run lint     # Run ESLint
+npm run preview  # Preview production build locally
+```
