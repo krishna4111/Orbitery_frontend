@@ -7,6 +7,7 @@ import GoogleAuthButton from "./GoogleAuthButton";
 import { useDispatch } from "react-redux";
 import { authenticated } from "../authSlice";
 import { FiMail, FiLock, FiAlertCircle } from "react-icons/fi";
+import DemoAccessPanel from "./DemoAccessPanel";
 
 const LoginForm = ({ onSwitchToSignin }) => {
   const navigate = useNavigate();
@@ -15,12 +16,14 @@ const LoginForm = ({ onSwitchToSignin }) => {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(loginSchema),
   });
 
-  const { mutate: loginMutate, error } = useLogin();
+  const { mutate: loginMutate, isPending, error } = useLogin();
+  const isAuthLoading = isSubmitting || isPending;
 
   const handleLogin = (data) => {
     loginMutate(data, {
@@ -29,6 +32,12 @@ const LoginForm = ({ onSwitchToSignin }) => {
         navigate("/tickets");
       },
     });
+  };
+
+  const handleDemoLogin = ({ email, password }) => {
+    setValue("email", email, { shouldValidate: true });
+    setValue("password", password, { shouldValidate: true });
+    handleLogin({ email, password });
   };
 
   return (
@@ -106,10 +115,10 @@ const LoginForm = ({ onSwitchToSignin }) => {
         {/* Submit Button */}
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={isAuthLoading}
           className="w-full py-2.5 rounded-xl font-semibold text-sm text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 transition cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2"
         >
-          {isSubmitting ? "Signing in..." : "Sign In"}
+          {isAuthLoading ? "Signing in..." : "Sign In"}
         </button>
 
         {/* Divider */}
@@ -125,6 +134,11 @@ const LoginForm = ({ onSwitchToSignin }) => {
           <GoogleAuthButton />
         </div>
       </form>
+
+      <DemoAccessPanel
+        onDemoLogin={handleDemoLogin}
+        isLoading={isAuthLoading}
+      />
 
       {/* Switch to Signup */}
       <div className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
