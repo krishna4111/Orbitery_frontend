@@ -7,6 +7,7 @@ import { useSelector } from "react-redux";
 import TicketCreationForm from "../features/tickets/component/TicketCreationModalForm";
 import { useCreateTicket } from "../features/tickets/hook/useTickets";
 import Pagination from "../components/Pagination";
+import Kanban from "../components/kanban/Kanban";
 
 const TicketsPage = () => {
   const [filters, setFilters] = useState({
@@ -68,6 +69,8 @@ const TicketsPage = () => {
     });
   }, []);
 
+  //TODO: keep both views list and kanban , most preferable is kanban
+
   return (
     <div className="space-y-6">
       <TicketHeader onAddTicket={onAddTicket} />
@@ -88,6 +91,8 @@ const TicketsPage = () => {
           onPrevPageChange={onPreviousPageChange}
         />
       )}
+
+      <Kanban />
     </div>
   );
 };
