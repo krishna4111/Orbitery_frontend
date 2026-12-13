@@ -7,6 +7,7 @@ import { useSelector } from "react-redux";
 import TicketCreationForm from "../features/tickets/component/TicketCreationModalForm";
 import { useCreateTicket } from "../features/tickets/hook/useTickets";
 import Pagination from "../components/Pagination";
+import Kanban from "../components/kanban/Kanban";
 
 const TicketsPage = () => {
   const [filters, setFilters] = useState({
@@ -17,6 +18,7 @@ const TicketsPage = () => {
     clientId: "", //only for admin
   });
   const [page, setPage] = useState(1);
+  const [viewMode, setViewMode] = useState("kanban");
 
   const [isOpenModal, setIsOpenModal] = useState(false);
 
@@ -30,10 +32,10 @@ const TicketsPage = () => {
     setIsOpenModal(true);
   };
 
-  const { data: ticketsData } = useGetTickets({
+  const { data: ticketsData, isLoading } = useGetTickets({
     ...filters,
-    page,
-    limit: 10,
+    page: viewMode === "kanban" ? 1 : page,
+    limit: viewMode === "kanban" ? 100 : 10,
   });
 
   const tickets = ticketsData?.data;
@@ -68,9 +70,18 @@ const TicketsPage = () => {
     });
   }, []);
 
+  const handleViewModeChange = (mode) => {
+    setViewMode(mode);
+    setPage(1);
+  };
+
   return (
     <div className="space-y-6">
-      <TicketHeader onAddTicket={onAddTicket} />
+      <TicketHeader
+        onAddTicket={onAddTicket}
+        viewMode={viewMode}
+        onViewModeChange={handleViewModeChange}
+      />
       <TicketFilter onFilterChange={handleFilterChange} />
       {isOpenModal && (
         <TicketCreationForm
@@ -80,13 +91,23 @@ const TicketsPage = () => {
           closeModal={closeModal}
         />
       )}
-      <TicketList tickets={tickets} />
-      {pagination && (
-        <Pagination
-          pagination={pagination}
-          onNextPageChange={onNextPageChange}
-          onPrevPageChange={onPreviousPageChange}
+      {viewMode === "kanban" ? (
+        <Kanban
+          tickets={tickets || []}
+          isLoading={isLoading}
+          canDrag={user?.role !== "client"}
         />
+      ) : (
+        <>
+          <TicketList tickets={tickets} />
+          {pagination && (
+            <Pagination
+              pagination={pagination}
+              onNextPageChange={onNextPageChange}
+              onPrevPageChange={onPreviousPageChange}
+            />
+          )}
+        </>
       )}
     </div>
   );
