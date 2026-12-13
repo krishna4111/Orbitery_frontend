@@ -19,8 +19,44 @@ export const useTicketStatusAndPriorityUpdate = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: updateTicketStatusAndPriority,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["ticket"] });
+    onMutate: async ({ ticketId, updateData }) => {
+      await queryClient.cancelQueries({ queryKey: ["tickets"] });
+      await queryClient.cancelQueries({ queryKey: ["ticket", ticketId] });
+
+      const previousTickets = queryClient.getQueriesData({
+        queryKey: ["tickets"],
+      });
+      const previousTicket = queryClient.getQueryData(["ticket", ticketId]);
+
+      queryClient.setQueriesData({ queryKey: ["tickets"] }, (old) => {
+        if (!old?.data) return old;
+        return {
+          ...old,
+          data: old.data.map((ticket) =>
+            ticket._id === ticketId ? { ...ticket, ...updateData } : ticket,
+          ),
+        };
+      });
+
+      queryClient.setQueryData(["ticket", ticketId], (old) => {
+        if (!old) return old;
+        return { ...old, ...updateData };
+      });
+
+      return { previousTickets, previousTicket };
+    },
+    onError: (_error, { ticketId }, context) => {
+      context?.previousTickets?.forEach(([queryKey, data]) => {
+        queryClient.setQueryData(queryKey, data);
+      });
+      if (context?.previousTicket) {
+        queryClient.setQueryData(["ticket", ticketId], context.previousTicket);
+      }
+    },
+    onSettled: (_data, _error, { ticketId }) => {
+      queryClient.invalidateQueries({ queryKey: ["tickets"] });
+      queryClient.invalidateQueries({ queryKey: ["ticket", ticketId] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
     },
   });
 };
