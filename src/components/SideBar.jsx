@@ -1,19 +1,37 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { useSelector } from "react-redux";
-import { FiX } from "react-icons/fi";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useQueryClient } from "@tanstack/react-query";
+import { FiLogOut, FiX } from "react-icons/fi";
 import {
   VscLayoutSidebarLeftDock,
   VscLayoutSidebarRightDock,
 } from "react-icons/vsc";
 import orbitLogo from "../assets/logo_1.png";
 import { NAV_ITEMS } from "../confic/navigation";
+import { useSignOut } from "../features/auth/hooks/useAuth";
+import { unauthenticated } from "../features/auth/authSlice";
 import ThemeToggle from "./ThemeToggle";
 
-const SideBar = ({ isOpen = false, onClose = () => { } }) => {
+const SideBar = ({ isOpen = false, onClose = () => {} }) => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const queryClient = useQueryClient();
   const user = useSelector((state) => state.auth?.user);
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const { mutate: signOutMutate, isPending: isSigningOut } = useSignOut();
+
+  const handleLogout = () => {
+    signOutMutate(undefined, {
+      onSuccess: () => {
+        dispatch(unauthenticated());
+        queryClient.clear();
+        onClose();
+        navigate("/auth/login", { replace: true });
+      },
+    });
+  };
 
   return (
     <>
@@ -146,8 +164,9 @@ const SideBar = ({ isOpen = false, onClose = () => { } }) => {
           {user && (
             <div
               title={isCollapsed ? user.username || user.email : undefined}
-              className={`flex items-center gap-3 p-2 rounded-xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 ${isCollapsed ? "md:justify-center md:p-1.5" : ""
-                }`}
+              className={`flex items-center gap-3 p-2 rounded-xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 ${
+                isCollapsed ? "md:flex-col md:justify-center md:gap-2 md:p-1.5" : ""
+              }`}
             >
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-xs">
                 {user.username
@@ -164,6 +183,16 @@ const SideBar = ({ isOpen = false, onClose = () => { } }) => {
                   {user.role || "Member"}
                 </p>
               </div>
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={isSigningOut}
+                aria-label="Log out"
+                title="Log out"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:text-slate-400 dark:hover:text-red-400 dark:hover:bg-red-950/40 disabled:opacity-50 transition-colors cursor-pointer shrink-0"
+              >
+                <FiLogOut className="w-4 h-4" />
+              </button>
             </div>
           )}
         </div>
