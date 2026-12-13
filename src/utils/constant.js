@@ -1,7 +1,7 @@
 export const KANBAN_COLUMNS = [
-  "BACKLOG",
-  "TODO",
-  "INPROGRESS",
-  "REVIEW",
-  "CLOSED",
+  "backlog",
+  "todo",
+  "inprogress",
+  "review",
+  "closed",
 ];

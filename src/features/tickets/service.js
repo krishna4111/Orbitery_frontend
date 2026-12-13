@@ -51,6 +51,14 @@ export const statusBadgeColor = {
   closed: "bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/50",
 };
 
+export const statusDotColor = {
+  backlog: "bg-slate-400",
+  todo: "bg-blue-500",
+  inprogress: "bg-amber-500",
+  review: "bg-purple-500",
+  closed: "bg-emerald-500",
+};
+
 export const getReactSelectStyles = (isDark = false) => ({
   control: (base, state) => ({
     ...base,

@@ -1,6 +1,10 @@
-import { FiPlus } from "react-icons/fi";
+import { FiColumns, FiList, FiPlus } from "react-icons/fi";
 
-const TicketHeader = ({ onAddTicket }) => {
+const TicketHeader = ({
+  onAddTicket,
+  viewMode = "kanban",
+  onViewModeChange = () => {},
+}) => {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
       <div>
@@ -12,7 +16,41 @@ const TicketHeader = ({ onAddTicket }) => {
         </p>
       </div>
 
-      <div className="flex items-center">
+      <div className="flex items-center gap-3">
+        {/* View Mode Switcher */}
+        <div
+          role="group"
+          aria-label="Ticket view mode"
+          className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60"
+        >
+          <button
+            type="button"
+            onClick={() => onViewModeChange("kanban")}
+            aria-pressed={viewMode === "kanban"}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              viewMode === "kanban"
+                ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs"
+                : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+            }`}
+          >
+            <FiColumns className="w-3.5 h-3.5" />
+            <span>Kanban</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onViewModeChange("list")}
+            aria-pressed={viewMode === "list"}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              viewMode === "list"
+                ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs"
+                : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+            }`}
+          >
+            <FiList className="w-3.5 h-3.5" />
+            <span>List</span>
+          </button>
+        </div>
+
         <button
           type="button"
           onClick={onAddTicket}
